@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+View Post
+{% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="text-primary">{{ post.author }}</h2>
+        <h3 class="fw-bold">{{ post.title }}</h3>
+        <p class="text-muted">{{ post.created_at }}</p>
+        <p>{{ post.description }}</p>
+
+        <div class="mt-4">
+            <a href="{% url 'edit-post' post.id %}" class="btn btn-warning me-2">Edit</a>
+            <a href="{% url 'delete-post' post.id %}" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+</div>
+<form method="POST">
+{% csrf_token %}
+<div></div>
+    <div>
+        <h2>comment</h2>
+        <textarea rows="10" cols="40"></textarea>
+        <button>Add Comment</button>
+    </div>
+</form>
+
+{% endblock content %}

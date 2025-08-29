@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Author
+{% endblock title %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Add Author</h1>
+    <form action="{% url 'add-author' %}" method="POST" class="card p-4 shadow-sm">
+        {% csrf_token %}
+        <div class="mb-3">
+            {{ author.as_p }}
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
+{% endblock content %}
